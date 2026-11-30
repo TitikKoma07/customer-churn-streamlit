@@ -49,120 +49,221 @@ except Exception as exc:
 # ---------------------------------------------------------
 st.markdown("""
 <style>
+
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 
 :root {
-  --ink: #172b3a;
-  --muted: #647786;
-  --teal: #087f8c;
-  --teal-soft: #e5f4f2;
-  --coral: #e87961;
-  --line: #e3eaed;
-  --paper: #f5f8f8;
+  --bg: #0b1924;
+  --surface: #132936;
+  --surface2: #193744;
+  --ink: #edf7f7;
+  --muted: #a8bec5;
+  --teal: #32c6bd;
+  --coral: #f08b73;
+  --line: #294653;
 }
+
 .stApp {
   background:
-    radial-gradient(circle at 90% 2%, rgba(8,127,140,.08), transparent 25rem),
-    #f5f8f8;
+    radial-gradient(circle at 85% 0%, rgba(50,198,189,.10), transparent 28rem),
+    #0b1924;
   color: var(--ink);
   font-family: 'DM Sans', sans-serif;
 }
-.block-container {max-width: 1420px; padding-top: 2rem; padding-bottom: 3rem;}
-section[data-testid="stMain"] .block-container > div > div > div {animation: rise-in .35s ease both;}
-@keyframes rise-in {from {opacity:0; transform:translateY(7px);} to {opacity:1; transform:translateY(0);}}
-h2, h3 {margin-top:.35rem;}
-[data-testid="stMarkdownContainer"] h3 {padding-bottom:.25rem;}
-[data-testid="stMetric"] {transition:transform .18s ease, box-shadow .18s ease;}
-div[data-testid="stMetric"]:hover {transform:translateY(-3px);box-shadow:0 12px 25px rgba(20,55,70,.08);}
-[data-testid="stTabs"] button {border-radius:10px 10px 0 0;}
 
-h1, h2, h3, h4 {font-family: 'Manrope', sans-serif; color: var(--ink); letter-spacing: -.035em;}
-h1 {font-weight: 800;}
+.block-container {
+  max-width: 1420px;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+h1, h2, h3, h4,
+[data-testid="stMarkdownContainer"] {
+  color: var(--ink);
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Manrope', sans-serif;
+}
+
+p, li, label,
+.stCaption,
+[data-testid="stWidgetLabel"] {
+  color: var(--muted);
+}
+
+/* SIDEBAR: PERTAHANKAN TEMA DAN LOGO LAMA */
 [data-testid="stSidebar"] {
   background:
-    radial-gradient(circle at 5% 5%, rgba(8,127,140,.22), transparent 16rem),
-    linear-gradient(165deg, #102b3a 0%, #123545 58%, #0d2937 100%);
-  border-right: 1px solid rgba(255,255,255,.07);
+    radial-gradient(circle at 5% 5%, rgba(50,198,189,.18), transparent 16rem),
+    linear-gradient(165deg, #102b3a, #123545 58%, #0d2937);
+  border-right: 1px solid rgba(255,255,255,.08);
 }
-[data-testid="stSidebar"] > div {padding-top: 1.2rem;}
-[data-testid="stSidebar"] * {color: #e8f1f2;}
-[data-testid="stSidebar"] [data-testid="stSelectbox"] label {
-  color:#a9c0c7; font-size:.72rem; font-weight:700;
-  letter-spacing:.12em; text-transform:uppercase;
-}
-[data-testid="stSidebar"] [data-testid="stSelectbox"] > div > div {
-  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.13);
-  border-radius:13px; min-height:3rem;
-}
-[data-testid="stSidebar"] [data-testid="stSelectbox"] svg {color:#8dd4d0;}
-[data-testid="stSidebar"] hr {border-color:rgba(210,235,238,.16); margin:1.15rem 0;}
-.sidebar-brand {
-  position:relative; overflow:hidden;
-  padding:1.05rem 1rem 1.1rem; margin:.1rem 0 1rem;
-  border-radius:20px;
-  background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
-  border:1px solid rgba(255,255,255,.11);
-  box-shadow:0 12px 28px rgba(0,0,0,.12);
-}
-.sidebar-brand:after {
-  content:''; position:absolute; width:130px; height:130px; right:-60px; top:-65px;
-  border:1px solid rgba(121,218,212,.23); border-radius:50%;
-  box-shadow:0 0 0 18px rgba(121,218,212,.035),0 0 0 36px rgba(121,218,212,.025);
-}
-.sidebar-brand .brand-symbol {
-  display:flex; align-items:center; justify-content:center;
-  width:58px; height:58px; margin-bottom:.9rem; border-radius:17px;
-  background:rgba(8,127,140,.20); border:1px solid rgba(121,218,212,.22);
-  box-shadow:inset 0 0 18px rgba(8,127,140,.15);
-}
-.sidebar-brand .brand-symbol svg {width:43px;height:43px;}
 
-.sidebar-brand .brand-name {font-family:'Manrope',sans-serif;font-size:1.12rem;font-weight:800;line-height:1.15;}
-.sidebar-brand .brand-sub {color:#a9c0c7;font-size:.72rem;letter-spacing:.12em;margin-top:.55rem;}
-.sidebar-foot {
-  margin-top:.4rem; padding:.9rem .95rem; border-radius:15px;
-  background:rgba(8,127,140,.18); border:1px solid rgba(113,207,204,.16);
+[data-testid="stSidebar"] * {
+  color: #e8f1f2;
 }
-.sidebar-foot .status-dot {
-  display:inline-block;width:8px;height:8px;border-radius:50%;
-  background:#70d6b3;margin-right:7px;box-shadow:0 0 0 4px rgba(112,214,179,.12);
-}
-.sidebar-foot .status-title {font-size:.9rem;font-weight:700;}
-.sidebar-foot .status-copy {font-size:.75rem;color:#a9c0c7;margin-top:.25rem;}
-.hero {
-  position: relative; overflow: hidden;
-  padding: 2rem 2.2rem; border-radius: 22px;
-  background: linear-gradient(112deg, #123747 0%, #087f8c 100%);
-  border: 1px solid rgba(255,255,255,.15);
-  margin: .25rem 0 1.6rem 0;
-  box-shadow: 0 16px 35px rgba(16,55,71,.12);
-}
-.hero:after {
-  content: ''; position:absolute; width:260px; height:260px; right:-65px; top:-120px;
-  border: 1px solid rgba(255,255,255,.22); border-radius:50%;
-  box-shadow: 0 0 0 28px rgba(255,255,255,.04), 0 0 0 58px rgba(255,255,255,.035);
-}
-.hero h1 {color:#fff; font-size:2.25rem; margin:0; position:relative; z-index:1;}
-.hero p {color:#d5eeee; font-size:1rem; margin:.55rem 0 0; max-width:760px; position:relative; z-index:1;}
+
+/* KARTU METRIK */
 div[data-testid="stMetric"] {
-  background: #fff; border: 1px solid var(--line); padding: 17px 18px;
-  border-radius: 16px; box-shadow: 0 5px 18px rgba(20,55,70,.035);
+  background: #132936;
+  border: 1px solid #294653;
+  padding: 18px;
+  border-radius: 17px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.15);
+  transition: .2s ease;
 }
-div[data-testid="stMetric"] label {color: var(--muted); font-weight:600;}
-div[data-testid="stMetric"] [data-testid="stMetricValue"] {color:var(--ink); font-family:'Manrope',sans-serif;}
-div[data-testid="stExpander"] {background:#fff; border:1px solid var(--line); border-radius:13px;}
-div[data-testid="stForm"] {background:#fff; padding:1.2rem 1.35rem; border:1px solid var(--line); border-radius:18px;}
-.stButton button, .stFormSubmitButton button {
-  background:#087f8c; color:#fff; border:0; border-radius:10px;
-  font-weight:700; min-height:2.7rem;
+
+div[data-testid="stMetric"]:hover {
+  transform: translateY(-4px);
+  border-color: #32c6bd;
 }
-.stButton button:hover, .stFormSubmitButton button:hover {background:#066a75; color:#fff;}
-div[data-baseweb="select"] > div, div[data-baseweb="input"] > div {
-  border-radius:9px; border-color:#d6e1e5; background:#fff;
+
+div[data-testid="stMetric"] label {
+  color: #a8bec5;
 }
-[data-testid="stDataFrame"] {border:1px solid var(--line); border-radius:12px; overflow:hidden;}
-hr {border-color:var(--line);}
-.small-note {color:var(--muted);font-size:.9rem;}
+
+div[data-testid="stMetric"] [data-testid="stMetricValue"] {
+  color: #edf7f7;
+  font-family: 'Manrope', sans-serif;
+}
+
+/* FORM DAN EXPANDER */
+div[data-testid="stForm"],
+div[data-testid="stExpander"] {
+  background: #132936;
+  border: 1px solid #294653;
+  border-radius: 16px;
+}
+
+div[data-testid="stForm"] {
+  padding: 1.3rem;
+}
+
+/* INPUT */
+div[data-baseweb="select"] > div,
+div[data-baseweb="input"] > div,
+div[data-baseweb="textarea"] > div {
+  background: #193744;
+  border-color: #365665;
+  border-radius: 10px;
+}
+
+input, textarea {
+  color: #edf7f7 !important;
+}
+
+/* TOMBOL */
+.stButton button,
+.stFormSubmitButton button {
+  background: linear-gradient(110deg, #087f8c, #19a99f);
+  color: white;
+  border: 0;
+  border-radius: 11px;
+  font-weight: 700;
+  min-height: 2.8rem;
+  transition: .2s ease;
+}
+
+.stButton button:hover,
+.stFormSubmitButton button:hover {
+  background: #20b7ac;
+  color: white;
+  transform: translateY(-2px);
+}
+
+/* HEADER */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 2rem 2.2rem;
+  border-radius: 22px;
+  background: linear-gradient(112deg, #123747, #087f8c);
+  border: 1px solid rgba(255,255,255,.12);
+  margin: .25rem 0 1.6rem;
+  box-shadow: 0 16px 35px rgba(0,0,0,.2);
+}
+
+.hero h1 {
+  color: #ffffff;
+  font-size: 2.25rem;
+}
+
+.hero p {
+  color: #d5eeee;
+}
+
+/* TABEL DAN GARIS */
+[data-testid="stDataFrame"] {
+  border: 1px solid #294653;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+hr {
+  border-color: #294653;
+}
+
+.small-note {
+  color: #a8bec5;
+  font-size: .9rem;
+}
+
+
+/* =====================================
+   PERBAIKAN TAMPILAN PREDIKSI PELANGGAN
+===================================== */
+
+/* Judul kelompok input */
+[data-testid="stForm"] [data-testid="stMarkdownContainer"] h4 {
+    color: #32c6bd !important;
+    font-size: 17px;
+    font-weight: 800;
+    border-bottom: 1px solid #294653;
+    padding-bottom: 10px;
+    margin-top: 15px;
+}
+
+/* Label setiap input */
+[data-testid="stForm"] [data-testid="stWidgetLabel"] p {
+    color: #edf7f7 !important;
+    font-weight: 600;
+}
+
+/* Tulisan di dalam kotak input */
+[data-testid="stForm"] input {
+    color: #ffffff !important;
+}
+
+/* Background kotak pilihan */
+[data-testid="stForm"] [data-baseweb="select"] > div {
+    background-color: #193744 !important;
+    border-color: #365665 !important;
+}
+
+/* Tulisan pilihan */
+[data-testid="stForm"] [data-baseweb="select"] span {
+    color: #ffffff !important;
+}
+
+/* Tombol prediksi */
+[data-testid="stFormSubmitButton"] button {
+    background: linear-gradient(110deg, #087f8c, #19a99f);
+    color: #ffffff !important;
+    border-radius: 11px;
+    font-weight: 700;
+}
+
+/* Judul hasil prediksi */
+[data-testid="stMarkdownContainer"] h3 {
+    color: #32c6bd !important;
+}
+
+/* Keterangan hasil */
+[data-testid="stAlert"] p {
+    color: #ffffff !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -187,6 +288,42 @@ final_metrics = {
 }
 cm = np.array([[747,288],[81,293]])
 
+# ---------------------------------------------------------
+# FUNGSI TEMA GRAFIK
+# ---------------------------------------------------------
+
+def style_chart(fig, title=None):
+    fig.update_layout(
+        template="plotly_dark",
+        title=dict(
+            text=title,
+            font=dict(size=18, color="#edf7f7")
+        ) if title else None,
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        font=dict(
+            family="DM Sans",
+            color="#d9e9ec",
+            size=12
+        ),
+        margin=dict(l=25, r=25, t=65, b=35),
+        hoverlabel=dict(
+            bgcolor="#193744",
+            font_color="#ffffff"
+        )
+    )
+
+    fig.update_xaxes(
+        showgrid=False,
+        zeroline=False
+    )
+
+    fig.update_yaxes(
+        gridcolor="rgba(168,190,197,.12)",
+        zeroline=False
+    )
+
+    return fig
 # ---------------------------------------------------------
 # SIDEBAR NAVIGASI
 # ---------------------------------------------------------
@@ -568,4 +705,5 @@ elif page == "Tentang Notebook":
     st.write("File notebook asli tetap disertakan dalam folder `referensi/` sebagai sumber kode lengkap. Aplikasi ini menampilkan hasil dan penjelasan notebook dalam bentuk dashboard Streamlit; bukan mengeksekusi seluruh cell notebook setiap kali aplikasi dibuka.")
 
 st.divider()
-st.caption("Telco Customer Churn Prediction • Streamlit • Sumber: ML_Pekan_1-5_Rapi.ipynb dan Presentasi Customer Churn Logistic Regression")
+st.caption("Telco Customer Churn Prediction • Streamlit")
+st.caption("Sumber notebook: Kaggle")
