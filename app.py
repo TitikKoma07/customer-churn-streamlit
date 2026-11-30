@@ -72,9 +72,10 @@ st.markdown("""
 }
 
 .block-container {
+  width: 100%;
   max-width: 1420px;
-  padding-top: 2rem;
-  padding-bottom: 3rem;
+  box-sizing: border-box;
+  padding: 2rem clamp(1rem, 3vw, 2.5rem) 3rem;
 }
 
 h1, h2, h3, h4,
@@ -92,13 +93,17 @@ p, li, label,
   color: var(--muted);
 }
 
-/* SIDEBAR: PERTAHANKAN TEMA DAN LOGO LAMA */
+
+/* SIDEBAR: RESPONSIVE */
 [data-testid="stSidebar"] {
+  width: 280px !important;
+  min-width: 280px !important;
   background:
     radial-gradient(circle at 5% 5%, rgba(50,198,189,.18), transparent 16rem),
     linear-gradient(165deg, #102b3a, #123545 58%, #0d2937);
   border-right: 1px solid rgba(255,255,255,.08);
 }
+
 
 [data-testid="stSidebar"] * {
   color: #e8f1f2;
@@ -184,9 +189,24 @@ input, textarea {
   box-shadow: 0 16px 35px rgba(0,0,0,.2);
 }
 
+
 .hero h1 {
   color: #ffffff;
-  font-size: 2.25rem;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.3;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  margin-bottom: 0.8rem;
+}
+
+.hero p {
+  color: #d5eeee;
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  line-height: 1.6;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .hero p {
@@ -262,6 +282,67 @@ hr {
 /* Keterangan hasil */
 [data-testid="stAlert"] p {
     color: #ffffff !important;
+}
+
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+
+  .block-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .hero {
+    padding: 1.5rem;
+  }
+
+  .hero h1 {
+    font-size: 1.8rem;
+    line-height: 1.3;
+  }
+
+  .hero p {
+    font-size: 0.95rem;
+  }
+
+  div[data-testid="stMetric"] {
+    padding: 12px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .hero {
+    padding: 1.2rem;
+    border-radius: 16px;
+  }
+
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+
+  .hero p {
+    font-size: 0.9rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+
+  h3 {
+    font-size: 1.15rem;
+  }
+
+  div[data-testid="stMetric"] {
+    padding: 10px;
+  }
+
 }
 
 </style>
